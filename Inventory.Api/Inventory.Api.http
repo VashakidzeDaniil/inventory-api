@@ -27,11 +27,87 @@ Accept: application/json
 POST {{host}}/api/products
 Content-Type: application/json
 Accept: application/json
-
 {
   "name": "Butter",
   "price": 1200,
   "quantity": 15
+}
+
+###
+
+POST {{host}}/api/products
+Content-Type: application/json
+Accept: application/json
+{
+  "name": "Milk",
+  "price": 500,
+  "quantity": 15
+}
+
+###
+
+POST {{host}}/api/products
+Content-Type: application/json
+Accept: application/json
+{
+  "name": "Milk",
+  "price": 500,
+  "quantity": 0
+}
+
+###
+
+POST {{host}}/api/products
+Content-Type: application/json
+Accept: application/json
+{
+  "name": "Milk",
+  "price": -500,
+  "quantity": 10
+}
+
+###
+
+POST {{host}}/api/products
+Content-Type: application/json
+Accept: application/json
+{
+  "name": "Milk",
+  "price": 0,
+  "quantity": 10
+}
+
+###
+
+POST {{host}}/api/products
+Content-Type: application/json
+Accept: application/json
+{
+  "name": "Milk",
+  "price": 500,
+  "quantity": -10
+}
+
+###
+
+POST {{host}}/api/products
+Content-Type: application/json
+Accept: application/json
+{
+  "name": "",
+  "price": 500,
+  "quantity": 10
+}
+
+###
+
+POST {{host}}/api/products
+Content-Type: application/json
+Accept: application/json
+{
+  "name": "   ",
+  "price": 500,
+  "quantity": 10
 }
 
 ###

@@ -8,7 +8,7 @@ namespace Inventory.Api.Controllers
     [Route("api/[controller]")]
     public class ProductsController : ControllerBase
     {
-        private readonly List<Product> _products = 
+        private readonly List<Product> _products =
             new List<Product> {
                 new Product(1, "Milk", 500m, 20),
                 new Product(2, "Bread", 250m, 30),
@@ -34,6 +34,12 @@ namespace Inventory.Api.Controllers
         [HttpPost]
         public IActionResult Create([FromBody] CreateProductDto dto)
         {
+            if (string.IsNullOrWhiteSpace(dto.Name))
+                return BadRequest("Product name is required.");
+            if (dto.Price <= 0)
+                return BadRequest("Product price must be a positive value.");
+            if (dto.Quantity < 0)
+                return BadRequest("Product quantity cannot be negative.");
             return Ok(dto);
         }
     }
